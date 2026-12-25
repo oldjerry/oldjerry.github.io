@@ -1,33 +1,116 @@
-{{/* Local override of hugo-up-business layouts/list.html: .Params.description was deprecated in Hugo v0.169.0, use .Description instead. Remove this file if the theme is updated upstream. */}}
+{{/* Local override of hugo-up-business layouts/list.html.
+     Text-first list in the theme's own style (primary/secondary/tertiary colours,
+     Inter via baseof), replacing the card grid: posts have no image front matter,
+     so every card showed the same fallback illustration. Uses each post's
+     description, date, tags and reading time instead; no content changes needed.
+     Also fixes .Params.description (deprecated in Hugo v0.169.0) -> .Description.
+     Pagination is set to 40 per page: with fewer posts everything stays on one
+     page and no pager is shown; the pager appears automatically past 40. */}}
 {{ define "main" }}
   <section class="py-16">
-    <div class="container mx-auto px-4">
+    <div class="mx-auto max-w-3xl px-4">
       {{ with .Title }}
-        <h2 class="text-primary mb-16 text-center text-6xl font-bold">{{ . }}</h2>
+        <h1 class="text-primary mb-4 text-center text-5xl font-bold">{{ . }}</h1>
       {{ end }}
-      {{ with .Description }}
-        <p class="mx-auto mb-16 text-center xl:max-w-[50%]">{{ . }}</p>
-      {{ end }}
-      <div class="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
-        {{ range (.Paginate .RegularPages).Pages }}
-          <a class="border-primary/25 h-full rounded border" href="{{ .Permalink }}">
-            <div class="aspect-video">
-              {{ with .Params.image }}
-                {{ partial "utilities/image" (dict "src" .) }}
-              {{ else }}
-                {{ partial "utilities/image" (dict "src" "images/services-web-development.png") }}
-              {{ end }}
-            </div>
-            <div class="p-6">
-              <h5 class="text-primary mb-2 text-xl font-semibold">{{ .Title }}</h5>
-              <p class="">{{ .Summary | plainify }}</p>
-            </div>
-          </a>
+
+      {{ if and (eq .Kind "section") (eq .Section "post") }}
+        <p class="mb-2 text-center text-black/60">
+          Notes on IT support, home lab, Linux and infrastructure.
+        </p>
+      {{ else if eq .Kind "term" }}
+        <p class="mb-2 text-center text-black/60">
+          {{ len .RegularPages }} {{ if eq (len .RegularPages) 1 }}article{{ else }}articles{{ end }} tagged “{{ .Title }}”
+        </p>
+      {{ else }}
+        {{ with .Description }}
+          <p class="mx-auto mb-12 text-center text-black/60">{{ . }}</p>
         {{ end }}
-      </div>
-      <div class="py-16">
-        {{ partial "pagination.html" . }}
-      </div>
+      {{ end }}
+
+      {{ if eq .Kind "taxonomy" }}
+        {{/* e.g. /tags/ — list every term with its article count */}}
+        <div class="mt-8 flex flex-wrap justify-center gap-2">
+          {{ range .Pages.ByTitle }}
+            <a
+              href="{{ .RelPermalink }}"
+              class="bg-tertiary text-primary hover:bg-primary rounded-full px-3 py-1 text-sm font-medium transition-colors hover:text-white"
+            >
+              {{ .LinkTitle }} <span class="opacity-60">({{ len .Pages }})</span>
+            </a>
+          {{ end }}
+        </div>
+      {{ else }}
+        {{ $paginator := .Paginate (.RegularPages.ByDate.Reverse) 40 }}
+        {{ $currentYear := 0 }}
+        {{ range $paginator.Pages }}
+          {{ if and (not .Date.IsZero) (ne .Date.Year $currentYear) }}
+            {{ $currentYear = .Date.Year }}
+            <h2 class="text-secondary mt-12 mb-2 text-sm font-bold tracking-widest uppercase first:mt-0">
+              {{ $currentYear }}
+            </h2>
+          {{ end }}
+          <article class="border-primary/20 flex flex-col gap-1 border-b py-6 sm:flex-row sm:gap-6">
+            {{ if not .Date.IsZero }}
+              <div class="shrink-0 text-sm text-black/50 sm:w-20 sm:pt-1">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+              </div>
+            {{ end }}
+            <div class="min-w-0 flex-1">
+              <h3 class="text-xl leading-snug font-semibold">
+                <a href="{{ .RelPermalink }}" class="text-primary hover:text-secondary transition-colors">
+                  {{ .Title }}
+                </a>
+              </h3>
+              <p class="mt-2 line-clamp-2 leading-relaxed text-black/60">
+                {{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                {{ range first 3 (.GetTerms "tags") }}
+                  <a
+                    href="{{ .RelPermalink }}"
+                    class="bg-tertiary text-primary hover:bg-primary rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors hover:text-white"
+                  >
+                    {{ .LinkTitle }}
+                  </a>
+                {{ end }}
+                {{ if eq .Section "post" }}
+                  <span class="text-xs text-black/50">{{ .ReadingTime }} min read</span>
+                {{ end }}
+              </div>
+            </div>
+          </article>
+        {{ end }}
+
+        {{ if gt $paginator.TotalPages 1 }}
+          <nav class="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="Pagination">
+            {{ with $paginator.Prev }}
+              <a
+                href="{{ .URL }}"
+                class="bg-tertiary text-primary hover:bg-primary rounded-full px-3 py-1 text-sm font-medium transition-colors hover:text-white"
+              >
+                ← Newer
+              </a>
+            {{ end }}
+            {{ range $paginator.Pagers }}
+              <a
+                href="{{ .URL }}"
+                {{ if eq .PageNumber $paginator.PageNumber }}aria-current="page"{{ end }}
+                class="{{ if eq .PageNumber $paginator.PageNumber }}bg-primary text-white{{ else }}bg-tertiary text-primary hover:bg-primary hover:text-white{{ end }} rounded-full px-3 py-1 text-sm font-medium transition-colors"
+              >
+                {{ .PageNumber }}
+              </a>
+            {{ end }}
+            {{ with $paginator.Next }}
+              <a
+                href="{{ .URL }}"
+                class="bg-tertiary text-primary hover:bg-primary rounded-full px-3 py-1 text-sm font-medium transition-colors hover:text-white"
+              >
+                Older →
+              </a>
+            {{ end }}
+          </nav>
+        {{ end }}
+      {{ end }}
     </div>
   </section>
 {{ end }}
