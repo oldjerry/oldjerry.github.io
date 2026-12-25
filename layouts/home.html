@@ -1,0 +1,9 @@
+{{/* Local override of hugo-up-business layouts/home.html: .Site.Data was removed in Hugo v0.156.0, use hugo.Data instead. Remove this file if the theme is updated upstream. */}}
+{{ define "main" }}
+  {{ with hugo.Data.home.hero }}{{ if .enable }}{{ partial "blocks/home/hero.html" . }}{{ end }}{{ end }}
+  {{ with hugo.Data.home.brands }}{{ if .enable }}{{ partial "blocks/home/brands.html" . }}{{ end }}{{ end }}
+  {{ with hugo.Data.home.portfolio }}{{ if .enable }}{{ partial "blocks/home/portfolio.html" . }}{{ end }}{{ end }}
+  {{ with hugo.Data.home.services }}{{ if .enable }}{{ partial "blocks/home/services.html" . }}{{ end }}{{ end }}
+  {{ with hugo.Data.home.testimonials }}{{ if .enable }}{{ partial "blocks/home/testimonials.html" . }}{{ end }}{{ end }}
+  {{ with hugo.Data.home.cta }}{{ if .enable }}{{ partial "blocks/home/cta.html" . }}{{ end }}{{ end }}
+{{ end }}

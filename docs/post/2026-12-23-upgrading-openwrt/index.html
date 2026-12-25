@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    
+    
+      <title>Upgrading OpenWrt with Attended Sysupgrade: Security, Packages, and Recovery | Cozy Cafe Corner</title>
+    
+
+
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    
+    
+      
+    
+    <meta name="description" content="" />
+
+    
+    
+    <meta property="og:url" content="https://www.cozycafecorner.com/post/2026-12-23-upgrading-openwrt/">
+	<meta property="og:site_name" content="Cozy Cafe Corner">
+	<meta property="og:title" content="Upgrading OpenWrt with Attended Sysupgrade: Security, Packages, and Recovery">
+	<meta property="og:description" content="A Security Update Worth Paying Attention To OpenWrt 25.12.7 was released on December 20, 2026, as the seventh service release of the OpenWrt 25.12 stable series.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-23T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-23T00:00:00+00:00">
+		<meta property="article:tag" content="OpenWrt">
+		<meta property="article:tag" content="Attended Sysupgrade">
+		<meta property="article:tag" content="ASU">
+		<meta property="article:tag" content="Linux">
+		<meta property="article:tag" content="Router">
+		<meta property="article:tag" content="Security">
+		<meta property="og:image" content="https://www.cozycafecorner.com/images/hero-image.png">
+
+    
+	<meta itemprop="name" content="Upgrading OpenWrt with Attended Sysupgrade: Security, Packages, and Recovery">
+	<meta itemprop="description" content="A Security Update Worth Paying Attention To OpenWrt 25.12.7 was released on December 20, 2026, as the seventh service release of the OpenWrt 25.12 stable series.">
+	<meta itemprop="datePublished" content="2026-12-23T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-23T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1719">
+	<meta itemprop="image" content="https://www.cozycafecorner.com/images/hero-image.png">
+	<meta itemprop="keywords" content="OpenWrt,Attended Sysupgrade,ASU,Linux,Router,Security,Firmware Upgrade,Home Lab">
+    
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://www.cozycafecorner.com/images/hero-image.png">
+	<meta name="twitter:title" content="Upgrading OpenWrt with Attended Sysupgrade: Security, Packages, and Recovery">
+	<meta name="twitter:description" content="A Security Update Worth Paying Attention To OpenWrt 25.12.7 was released on December 20, 2026, as the seventh service release of the OpenWrt 25.12 stable series.">
+
+
+
+    
+    
+      <link rel="icon" type="image/x-icon" href="https://www.cozycafecorner.com/favicon.ico" />
+    
+
+    
+
+    
+
+    
+
+    
+      <link rel="manifest" href="https://www.cozycafecorner.com/site.webmanifest" />
+    
+
+    
+
+
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta name="theme-color" content="#ffffff" />
+
+    
+    
+    
+      
+        
+          
+          
+            <link
+              rel="stylesheet"
+              href="/css/styles.6f3f3adb729829e2159d0016639d6022e9aa52454862e4d0392efd5245c6bc45.css"
+              integrity="sha256-bz8623KYKeIVnQAWY51gIumqUkVIYuTQOS79UkXGvEU="
+              crossorigin="anonymous"
+            />
+          
+        
+      
+    
+
+
+    
+    
+      
+        
+        
+          <link rel="stylesheet" href="/css/fonts.6777448b727bc66b52b18a918eab1ed6ac27e614b722b47ff58b488288728b50.css" integrity="sha256-Z3dEi3J7xmtSsYqRjqse1qwn5hS3IrR/9YtIgohyi1A=" crossorigin="anonymous" />
+        
+      
+    
+
+
+    
+        
+      
+      <script src="/js/main.7b57960741aab0c5345ed2de96e3271beece68496732534388fb608dad5f5490.min.js" defer></script>
+    
+
+    <link rel="canonical" href="https://www.cozycafecorner.com/post/2026-12-23-upgrading-openwrt/">
+    
+  </head>
+  <body class="">
+    <div class="flex min-h-screen flex-col">
+      <nav class="">
+  <div class="container mx-auto flex items-center justify-between px-4 py-6">
+    <a class="flex items-center" href="https://www.cozycafecorner.com/">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+<img
+  src="https://www.cozycafecorner.com/images/logo.png"
+  width="500"
+  height="500"
+  
+  
+  class="size-6 xl:size-8"
+  alt="map[class:size-6 xl:size-8 src:images/logo.png]"
+/>
+
+      <span class="text-primary text-xl font-semibold uppercase xl:text-3xl">Cozy Cafe Corner</span>
+    </a>
+    <button
+      class="cursor-pointer xl:hidden"
+      type="button"
+      data-toggle-target="#navbarContent"
+      data-toggle-class="-translate-y-full"
+      aria-label="Toggle Navigation"
+    >
+      <svg
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  viewBox="0 0 24 24"
+  stroke-width="1.5"
+  stroke="currentColor"
+  
+    class="size-6"
+  
+>
+  <path
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5"
+  />
+</svg>
+
+
+    </button>
+    <div
+      class="fixed inset-0 flex -translate-y-full flex-col items-center justify-center gap-8 bg-white duration-500 xl:relative xl:translate-y-0 xl:flex-row"
+      id="navbarContent"
+    >
+      <div class="container absolute top-0 mx-auto flex items-center justify-between px-4 py-6 xl:hidden">
+        <a class="flex items-center xl:hidden" href="https://www.cozycafecorner.com/">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+<img
+  src="https://www.cozycafecorner.com/images/logo.png"
+  width="500"
+  height="500"
+  
+  
+  class="size-6 xl:size-8"
+  alt="map[class:size-6 xl:size-8 src:images/logo.png]"
+/>
+
+          <span class="text-primary text-xl font-semibold uppercase xl:text-3xl">Cozy Cafe Corner</span>
+        </a>
+        <button
+          class="cursor-pointer xl:hidden"
+          type="button"
+          data-toggle-target="#navbarContent"
+          data-toggle-class="-translate-y-full"
+          aria-label="Toggle Navigation"
+        >
+          <svg
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  viewBox="0 0 24 24"
+  stroke-width="1.5"
+  stroke="currentColor"
+  
+    class="size-6"
+  
+>
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+</svg>
+
+        </button>
+      </div>
+      <ul class="flex flex-col gap-8 xl:flex-row">
+        
+          <li class="text-center">
+            <a class="text-primary" href="/#hero/">Home</a>
+          </li>
+        
+          <li class="text-center">
+            <a class="text-primary" href="/services/services/">Services</a>
+          </li>
+        
+          <li class="text-center">
+            <a class="text-primary" href="/blog/">Blog</a>
+          </li>
+        
+          <li class="text-center">
+            <a class="text-primary" href="/about/about/">About</a>
+          </li>
+        
+      </ul>
+      <ul class="flex flex-col gap-8 xl:flex-row">
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+      <div class="grow">
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      
+        <h2 class="text-primary mb-16 text-center text-6xl font-bold">Upgrading OpenWrt with Attended Sysupgrade: Security, Packages, and Recovery</h2>
+      
+      
+      
+        <div class="prose prose-lg mx-auto">
+          <h2 id="a-security-update-worth-paying-attention-to">A Security Update Worth Paying Attention To</h2>
+<p>OpenWrt 25.12.7 was released on December 20, 2026, as the seventh service release of the OpenWrt 25.12 stable series.</p>
+<p>This release addresses several security issues, including a critical vulnerability in the default web server, uhttpd.</p>
+<p>The most serious issue has a CVSS score of 9.8. An attacker who can reach the router&rsquo;s web management interface may be able to execute commands as root without authentication.</p>
+<p>The vulnerability was demonstrated on OpenWrt 25.12.6.</p>
+<p>This is not a normal password-related issue. The vulnerable code is reached before authentication, so changing the administrator password does not fix the problem.</p>
+<p>OpenWrt&rsquo;s default firewall blocks access to the management web server from the WAN. However, this does not eliminate the risk from devices on the LAN or other networks allowed to access the management interface.</p>
+<p>For a home network, this is an important reminder: a router is not just a device providing Internet access. It is also a critical system that protects and manages the rest of the network.</p>
+<p>Keeping its firmware and software components updated is part of maintaining the security of the entire home lab.</p>
+<p>Official release information:
+<a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html">https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html</a></p>
+<p>Security advisory:
+<a href="https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv">https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv</a></p>
+<h2 id="what-was-fixed-in-openwrt-25127">What Was Fixed in OpenWrt 25.12.7?</h2>
+<p>The critical uhttpd vulnerability is the main reason this release deserves immediate attention, but it is not the only security fix.</p>
+<p>The release also addresses:</p>
+<ul>
+<li>A uhttpd vulnerability with a CVSS score of 7.5 that could cause LuCI and other script handlers to become unavailable.</li>
+<li>Another uhttpd issue with a CVSS score of 3.7 involving a heap buffer over-read.</li>
+<li>DNS and DHCP-related vulnerabilities in dnsmasq.</li>
+<li>DHCPv6 and router advertisement issues in odhcpd.</li>
+<li>Security issues affecting hostapd, wpa_supplicant, and other components.</li>
+<li>Two sandbox escape issues in procd, which could allow processes running with restricted privileges to execute commands as root under certain conditions.</li>
+</ul>
+<p>Some issues only affect optional packages or specific configurations. For example, certain dnsmasq vulnerabilities are relevant only when optional DNSSEC or DHCPv6 functionality is enabled.</p>
+<p>The important point is that upgrading the firmware addresses multiple vulnerabilities in the system, rather than just the single critical issue.</p>
+<p>Official release notes:
+<a href="https://openwrt.org/releases/25.12/changelog-25.12.7">https://openwrt.org/releases/25.12/changelog-25.12.7</a></p>
+<h2 id="why-firmware-upgrades-can-be-more-complicated-than-they-look">Why Firmware Upgrades Can Be More Complicated Than They Look</h2>
+<p>For a relatively simple OpenWrt installation, upgrading may be straightforward.</p>
+<p>However, my home network is not a completely standard configuration.</p>
+<p>I have two OpenWrt routers, with one acting as the main router and the other serving as a secondary AP and bypass router. The secondary router runs services such as AdGuard Home and sing-box, and its configuration has evolved through many rounds of testing and optimization.</p>
+<p>A firmware upgrade is therefore more than replacing the operating system.</p>
+<p>There are several things I want to preserve:</p>
+<ul>
+<li>Network configuration, including interfaces, VLANs, and routing.</li>
+<li>Firewall rules and DHCP settings.</li>
+<li>Installed packages and their dependencies.</li>
+<li>DNS and proxy service configurations.</li>
+<li>Additional scripts and custom settings.</li>
+<li>The overall behavior of the system after reboot.</li>
+</ul>
+<p>Traditional sysupgrade can preserve configuration files, but installed packages may need to be reinstalled separately.</p>
+<p>This can become inconvenient when a router has accumulated many additional packages over time.</p>
+<p>It is also important to remember that keeping configuration files does not automatically guarantee that every third-party package or custom service will work after an upgrade.</p>
+<p>This is where Attended Sysupgrade becomes useful.</p>
+<h2 id="what-is-attended-sysupgrade">What Is Attended Sysupgrade?</h2>
+<p>Attended Sysupgrade, usually abbreviated as ASU, is a feature that simplifies the OpenWrt firmware upgrade process.</p>
+<p>Instead of manually downloading a generic firmware image and reinstalling additional packages afterward, ASU can request a custom firmware image from an upgrade server.</p>
+<p>The request includes information such as the device&rsquo;s hardware target and its installed package set.</p>
+<p>The server then builds a firmware image for that device, including the requested packages.</p>
+<p>This means the resulting image can contain many of the packages already installed on the router, rather than requiring the user to reinstall them individually after flashing.</p>
+<p>ASU can also preserve the system configuration during the upgrade.</p>
+<p>The process can be summarized as:</p>
+<ol>
+<li>The router checks for a newer firmware version.</li>
+<li>It identifies the device target and installed packages.</li>
+<li>It sends a build request to the Attended Sysupgrade server.</li>
+<li>The server builds a custom firmware image.</li>
+<li>The router downloads the generated image.</li>
+<li>The firmware is installed, with configuration preservation handled by the upgrade process.</li>
+</ol>
+<p>The result is a more convenient upgrade workflow, especially for routers with a customized package set.</p>
+<p>Official documentation:
+<a href="https://openwrt.org/docs/guide-user/installation/attended.sysupgrade">https://openwrt.org/docs/guide-user/installation/attended.sysupgrade</a></p>
+<p>ASU project:
+<a href="https://github.com/openwrt/asu">https://github.com/openwrt/asu</a></p>
+<h2 id="using-attended-sysupgrade-through-luci">Using Attended Sysupgrade Through LuCI</h2>
+<p>For most users, the LuCI interface is the easiest way to use ASU.</p>
+<p>On OpenWrt 25.12, the Attended Sysupgrade application is included by default in fresh installations.</p>
+<p>If it is not installed on an existing system, it can be installed using:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>apk -U add luci-app-attendedsysupgrade
+</span></span></code></pre></div><p>After installation, open the router&rsquo;s LuCI web interface.</p>
+<p>Navigate to:</p>
+<p><strong>System → Attended Sysupgrade</strong></p>
+<p>The general workflow is:</p>
+<ol>
+<li>Open the Attended Sysupgrade page.</li>
+<li>Check whether a newer firmware version is available.</li>
+<li>Review the proposed upgrade and package information.</li>
+<li>Request a new firmware image.</li>
+<li>Wait for the server to build the image.</li>
+<li>Review the generated image and upgrade options.</li>
+<li>Confirm the upgrade and allow the router to reboot.</li>
+</ol>
+<p>The interface provides an option to keep the configuration during the upgrade.</p>
+<p>Before proceeding, I would still recommend downloading a separate configuration backup and making sure you have a way to reconnect to the router if something goes wrong.</p>
+<p>For a router providing important network services, I would not treat the upgrade as a completely unattended operation.</p>
+<h2 id="using-attended-sysupgrade-from-the-command-line">Using Attended Sysupgrade from the Command Line</h2>
+<p>For users who prefer SSH, OpenWrt also provides a command-line tool called <code>owut</code>, the OpenWrt Upgrade Tool.</p>
+<p>On OpenWrt 25.12, it can be installed with:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>apk -U add owut
+</span></span></code></pre></div><p>The first step should be checking the current system and available upgrade:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>owut check
+</span></span></code></pre></div><p>This command checks the system and evaluates the proposed upgrade.</p>
+<p>Before proceeding, review the output carefully, including:</p>
+<ul>
+<li>Current firmware version.</li>
+<li>Proposed firmware version.</li>
+<li>Device target and profile.</li>
+<li>Package architecture.</li>
+<li>Package updates and compatibility.</li>
+<li>Whether the upgrade image can be built successfully.</li>
+</ul>
+<p>If the result indicates that the upgrade is safe to proceed, the next step is:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>owut upgrade
+</span></span></code></pre></div><p>This initiates the upgrade workflow through the ASU server.</p>
+<p>The exact behavior and available options can depend on the installed owut version, so it is worth reviewing the current documentation before using it in a production router.</p>
+<p>owut documentation:
+<a href="https://openwrt.org/docs/guide-user/installation/sysupgrade.owut">https://openwrt.org/docs/guide-user/installation/sysupgrade.owut</a></p>
+<p>Project repository:
+<a href="https://github.com/efahl/owut">https://github.com/efahl/owut</a></p>
+<h2 id="important-things-to-check-before-upgrading">Important Things to Check Before Upgrading</h2>
+<p>ASU makes firmware upgrades easier, but it does not remove the risks associated with flashing a router.</p>
+<p>Before upgrading, I would recommend the following checklist.</p>
+<h3 id="1-confirm-the-device-and-firmware-target">1. Confirm the device and firmware target</h3>
+<p>Make sure the generated image matches the exact router model and hardware target.</p>
+<p>Never assume that firmware images for different devices with similar names are interchangeable.</p>
+<h3 id="2-download-a-configuration-backup">2. Download a configuration backup</h3>
+<p>Even when configuration preservation is enabled, keep a separate backup.</p>
+<p>In LuCI, this is available under:</p>
+<p><strong>System → Backup / Flash Firmware</strong></p>
+<p>The backup should be stored somewhere other than the router itself.</p>
+<h3 id="3-review-custom-packages-and-services">3. Review custom packages and services</h3>
+<p>If the router uses third-party packages, custom scripts, or unusual configurations, check whether they are included in the generated image and whether they are compatible with the target firmware.</p>
+<p>This is especially important for routers running DNS, proxy, VPN, or policy-routing services.</p>
+<h3 id="4-avoid-upgrading-multiple-critical-routers-simultaneously">4. Avoid upgrading multiple critical routers simultaneously</h3>
+<p>If the main router and secondary router both provide important services, upgrading them one at a time is a safer approach.</p>
+<p>This allows you to verify the network after the first upgrade before moving to the next device.</p>
+<h3 id="5-plan-for-possible-recovery">5. Plan for possible recovery</h3>
+<p>Make sure you know how to reconnect to the router if its network configuration changes or it fails to boot.</p>
+<p>Depending on the hardware, recovery may require a failsafe mode, serial console, recovery firmware, or another supported procedure.</p>
+<p>ASU does not guarantee that every upgrade can be recovered remotely.</p>
+<h2 id="is-attended-sysupgrade-the-same-as-a-full-backup">Is Attended Sysupgrade the Same as a Full Backup?</h2>
+<p>No.</p>
+<p>ASU helps rebuild and install firmware with selected packages and preserve configuration. It is not a complete backup of the router&rsquo;s runtime state, nor is it a substitute for maintaining a separate recovery plan.</p>
+<p>For example, it may not preserve every manually installed file, custom script, package data directory, or external service configuration unless those items are explicitly managed.</p>
+<p>For a customized router, I would still keep:</p>
+<ul>
+<li>A configuration backup.</li>
+<li>A record of additional packages.</li>
+<li>Copies of custom scripts and configuration files.</li>
+<li>Notes about important network and service dependencies.</li>
+<li>A recovery procedure that can be followed if the normal upgrade fails.</li>
+</ul>
+<p>The more customized the router becomes, the more important it is to know exactly what needs to be restored.</p>
+<h2 id="my-approach-to-openwrt-maintenance">My Approach to OpenWrt Maintenance</h2>
+<p>For my own home lab, I see ASU as a useful improvement to the firmware maintenance process.</p>
+<p>It reduces the amount of manual work involved in rebuilding firmware with the installed package set, while making upgrades within the same stable series more convenient.</p>
+<p>However, I still prefer to review the upgrade before applying it.</p>
+<p>The routers in my home network are not isolated test devices. They provide connectivity and services to other systems, including my Raspberry Pi, NAS, and other clients.</p>
+<p>A failed upgrade could affect much more than the router itself.</p>
+<p>My preferred approach is therefore:</p>
+<ul>
+<li>Check for security updates regularly.</li>
+<li>Review the release notes and upgrade compatibility.</li>
+<li>Generate a custom firmware image through ASU.</li>
+<li>Back up the configuration before flashing.</li>
+<li>Upgrade one device at a time.</li>
+<li>Verify networking and services after reboot.</li>
+<li>Keep a recovery path available.</li>
+</ul>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>OpenWrt 25.12.7 is an important security release, and the critical uhttpd vulnerability is a good reminder that even a router&rsquo;s management interface can become a serious attack surface.</p>
+<p>At the same time, Attended Sysupgrade provides a practical way to simplify firmware upgrades for customized OpenWrt installations.</p>
+<p>For a home lab, it is a useful balance between convenience and control.</p>
+<p>I still want to understand what is being installed, what configuration is being preserved, and how to recover if the upgrade fails.</p>
+<p>Automation should make maintenance easier, but it should also make the system more predictable and recoverable.</p>
+<p>That is the approach I want to take with my own home network.</p>
+<hr>
+<h3 id="references">References</h3>
+<ul>
+<li>
+<p>OpenWrt 25.12.7 Release Notes<br>
+<a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html">https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html</a></p>
+</li>
+<li>
+<p>OpenWrt uhttpd Security Advisory<br>
+<a href="https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv">https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv</a></p>
+</li>
+<li>
+<p>Attended Sysupgrade Documentation<br>
+<a href="https://openwrt.org/docs/guide-user/installation/attended.sysupgrade">https://openwrt.org/docs/guide-user/installation/attended.sysupgrade</a></p>
+</li>
+<li>
+<p>OpenWrt Upgrade Tool (owut)<br>
+<a href="https://openwrt.org/docs/guide-user/installation/sysupgrade.owut">https://openwrt.org/docs/guide-user/installation/sysupgrade.owut</a></p>
+</li>
+<li>
+<p>Attended Sysupgrade Server<br>
+<a href="https://sysupgrade.openwrt.org/">https://sysupgrade.openwrt.org/</a></p>
+</li>
+</ul>
+
+        </div>
+      
+    </div>
+  </section>
+</div>
+      <footer class="bg-tertiary/25 py-16">
+  <div class="container mx-auto px-4">
+    <div class="mb-8 grid gap-8 xl:grid-cols-12">
+      <div class="flex flex-col items-center gap-4 xl:col-span-4 xl:items-start">
+        <a class="flex items-center" href="https://www.cozycafecorner.com/">
+          <span class="text-primary text-xl font-semibold uppercase xl:text-3xl">Cozy Cafe Corner</span>
+        </a>
+        <p class="text-center text-sm xl:text-start">Specializing in IT solutions, web development, and infrastructure maintenance for your business.</p>
+        
+      </div>
+      <div class="xl:col-span-2">
+        <h2 class="text-primary mb-2 text-center text-lg font-bold xl:text-start">About us</h2>
+        <ul class="flex flex-col gap-1 text-sm">
+          
+            <li class="text-center xl:text-start">
+              <a class="" href="/#hero">Home</a>
+            </li>
+          
+            <li class="text-center xl:text-start">
+              <a class="" href="/services/services/">Services</a>
+            </li>
+          
+            <li class="text-center xl:text-start">
+              <a class="" href="/blog/">Blog</a>
+            </li>
+          
+        </ul>
+      </div>
+      <div class="xl:col-span-3">
+        <h2 class="text-primary mb-2 text-center text-lg font-bold xl:text-start">Location</h2>
+        <ul class="flex flex-col gap-3 text-sm">
+          
+            <li class="flex flex-col items-center gap-4 xl:flex-row">
+              <span class="text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+  <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z"/>
+  <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</span>
+              <span class="text-center xl:text-start">Richmond, BC, Canada</span>
+            </li>
+          
+        </ul>
+      </div>
+      <div class="xl:col-span-3">
+        <h2 class="text-primary mb-2 text-center text-lg font-bold xl:text-start">Contact Us</h2>
+        <ul class="flex flex-col gap-1 text-sm">
+          
+            <li class="text-center xl:text-start">jerrysun.work@hotmail.com</li>
+          
+        </ul>
+      </div>
+    </div>
+    <div class="text-center text-sm">
+      <div class="">
+        
+          <p class="">© 2026 Cozy Cafe Corner All Rights Reserved</p>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>

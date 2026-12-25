@@ -1,5 +1,5 @@
 theme: "github.com/writeonlycode/hugo-up-business"
-languageCode: "en-us"
+locale: "en-US"
 
 security:
   exec:
@@ -24,7 +24,7 @@ build:
 
 module:
   hugo_version:
-    min: "0.147.8"
+    min: "0.158.0"
 
   imports:
     - path: github.com/writeonlycode/hugo-up-business

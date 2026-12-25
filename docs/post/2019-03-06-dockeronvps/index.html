@@ -23,7 +23,7 @@
 	<meta property="og:site_name" content="Cozy Cafe Corner">
 	<meta property="og:title" content="Install and Use Docker on ( DigitalOcean) VPS">
 	<meta property="og:description" content="Why use Docker Docker can efficiently deploy a service environment, such as completing a web site in a few minutes, including a web server, front end, and database for hosting a web site. Meanwhile, avoid conflicting dependencies by using separate containers for each component of an application. Docker makes it easy to maintain and transfer, especially when deployed in the cloud.">
-	<meta property="og:locale" content="en_us">
+	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="post">
 		<meta property="article:published_time" content="2019-03-06T10:17:09+00:00">
@@ -312,43 +312,43 @@
 <ol>
 <li>
 <p>Root Login</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>local$ssh root@SERVER_IP_ADDRESS
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>local$ssh root@SERVER_IP_ADDRESS
 </span></span></code></pre></div></li>
 <li>
 <p>Create a New User</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$adduser sysadmin
-</span></span><span style="display:flex;"><span>$passwd sysadmin
-</span></span><span style="display:flex;"><span>$gpasswd -a sysadmin wheel
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$adduser sysadmin
+</span></span><span style="display:flex"><span>$passwd sysadmin
+</span></span><span style="display:flex"><span>$gpasswd -a sysadmin wheel
 </span></span></code></pre></div></li>
 <li>
 <p>Add Public Key Authentication</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>local$ssh-keygen
-</span></span><span style="display:flex;"><span>local$ssh-copy-id sysadmin@SERVER_IP_ADDRESS
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>local$ssh-keygen
+</span></span><span style="display:flex"><span>local$ssh-copy-id sysadmin@SERVER_IP_ADDRESS
 </span></span></code></pre></div></li>
 <li>
 <p>Configure SSH Daemon</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$vi /etc/ssh/sshd_config
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;...&#39;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;#PermitRootLogin yes -&gt; PermitRootLogin no&#39;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;...&#39;</span>
-</span></span><span style="display:flex;"><span>$systemctl reload sshd
-</span></span><span style="display:flex;"><span>or 
-</span></span><span style="display:flex;"><span>$sudo systemctl restart sshd.service
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$vi /etc/ssh/sshd_config
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#39;...&#39;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#39;#PermitRootLogin yes -&gt; PermitRootLogin no&#39;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#e6db74">&#39;...&#39;</span>
+</span></span><span style="display:flex"><span>$systemctl reload sshd
+</span></span><span style="display:flex"><span>or 
+</span></span><span style="display:flex"><span>$sudo systemctl restart sshd.service
 </span></span></code></pre></div></li>
 <li>
 <p>Login with new user</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>local$ssh sysadmin@SERVER_IP_ADDRESS
-</span></span><span style="display:flex;"><span>$sudo command_to_run
-</span></span><span style="display:flex;"><span>$exit
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>local$ssh sysadmin@SERVER_IP_ADDRESS
+</span></span><span style="display:flex"><span>$sudo command_to_run
+</span></span><span style="display:flex"><span>$exit
 </span></span></code></pre></div></li>
 </ol>
 <h3 id="step-3---install-docker-and-deploy-servers">Step 3 - Install Docker and Deploy Servers</h3>
 <ol>
 <li>
 <p>Prepare System</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo yum check-update
-</span></span><span style="display:flex;"><span>$sudo yum -y update
-</span></span><span style="display:flex;"><span>$sudo yum -y install mc
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo yum check-update
+</span></span><span style="display:flex"><span>$sudo yum -y update
+</span></span><span style="display:flex"><span>$sudo yum -y install mc
 </span></span></code></pre></div></li>
 <li>
 <p>Deploy Google BBR</p>
@@ -356,59 +356,59 @@
 <ul>
 <li>
 <p>Upgrade Linux Kernel to the latest version</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
-</span></span><span style="display:flex;"><span>$sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
-</span></span><span style="display:flex;"><span>$sudo yum --enablerepo<span style="color:#f92672">=</span>elrepo-kernel install kernel-ml -y
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+</span></span><span style="display:flex"><span>$sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
+</span></span><span style="display:flex"><span>$sudo yum --enablerepo<span style="color:#f92672">=</span>elrepo-kernel install kernel-ml -y
 </span></span></code></pre></div></li>
 <li>
 <p>Confirm the result</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$rpm -qa | grep kernel
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>kernel-ml-4.16.0-1.el7.elrepo.x86_64
-</span></span><span style="display:flex;"><span>kernel-3.10.0-514.el7.x86_64
-</span></span><span style="display:flex;"><span>kernel-tools-libs-3.10.0-514.2.2.el7.x86_64
-</span></span><span style="display:flex;"><span>kernel-tools-3.10.0-514.2.2.el7.x86_64
-</span></span><span style="display:flex;"><span>kernel-3.10.0-514.2.2.el7.x86_64
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo awk -F<span style="color:#ae81ff">\&#39;</span> <span style="color:#e6db74">&#39;$1==&#34;menuentry &#34; {print i++ &#34; : &#34; $2}&#39;</span> /etc/grub2.cfg
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$rpm -qa | grep kernel
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>kernel-ml-4.16.0-1.el7.elrepo.x86_64
+</span></span><span style="display:flex"><span>kernel-3.10.0-514.el7.x86_64
+</span></span><span style="display:flex"><span>kernel-tools-libs-3.10.0-514.2.2.el7.x86_64
+</span></span><span style="display:flex"><span>kernel-tools-3.10.0-514.2.2.el7.x86_64
+</span></span><span style="display:flex"><span>kernel-3.10.0-514.2.2.el7.x86_64
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo awk -F<span style="color:#ae81ff">\&#39;</span> <span style="color:#e6db74">&#39;$1==&#34;menuentry &#34; {print i++ &#34; : &#34; $2}&#39;</span> /etc/grub2.cfg
 </span></span></code></pre></div><p>or:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo egrep ^menuentry /etc/grub2.cfg | cut -f <span style="color:#ae81ff">2</span> -d <span style="color:#ae81ff">\&#39;</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#ae81ff">0</span> : CentOS Linux <span style="color:#f92672">(</span>4.16.0-1.el7.elrepo.x86_64<span style="color:#f92672">)</span> <span style="color:#ae81ff">7</span> <span style="color:#f92672">(</span>Core<span style="color:#f92672">)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ae81ff">1</span> : CentOS Linux <span style="color:#f92672">(</span>3.10.0-514.2.2.el7.x86_64<span style="color:#f92672">)</span> <span style="color:#ae81ff">7</span> <span style="color:#f92672">(</span>Core<span style="color:#f92672">)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ae81ff">2</span> : CentOS Linux <span style="color:#f92672">(</span>3.10.0-327.36.3.el7.x86_64<span style="color:#f92672">)</span> <span style="color:#ae81ff">7</span> <span style="color:#f92672">(</span>Core<span style="color:#f92672">)</span>
-</span></span><span style="display:flex;"><span><span style="color:#ae81ff">3</span> : CentOS Linux, with Linux 3.10.0-123.el7.x86_64
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo egrep ^menuentry /etc/grub2.cfg | cut -f <span style="color:#ae81ff">2</span> -d <span style="color:#ae81ff">\&#39;</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#ae81ff">0</span> : CentOS Linux <span style="color:#f92672">(</span>4.16.0-1.el7.elrepo.x86_64<span style="color:#f92672">)</span> <span style="color:#ae81ff">7</span> <span style="color:#f92672">(</span>Core<span style="color:#f92672">)</span>
+</span></span><span style="display:flex"><span><span style="color:#ae81ff">1</span> : CentOS Linux <span style="color:#f92672">(</span>3.10.0-514.2.2.el7.x86_64<span style="color:#f92672">)</span> <span style="color:#ae81ff">7</span> <span style="color:#f92672">(</span>Core<span style="color:#f92672">)</span>
+</span></span><span style="display:flex"><span><span style="color:#ae81ff">2</span> : CentOS Linux <span style="color:#f92672">(</span>3.10.0-327.36.3.el7.x86_64<span style="color:#f92672">)</span> <span style="color:#ae81ff">7</span> <span style="color:#f92672">(</span>Core<span style="color:#f92672">)</span>
+</span></span><span style="display:flex"><span><span style="color:#ae81ff">3</span> : CentOS Linux, with Linux 3.10.0-123.el7.x86_64
 </span></span></code></pre></div></li>
 <li>
 <p>Enable the 4.16.0 kernel by setting up the default grub2 boot entry</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo grub2-set-default <span style="color:#ae81ff">0</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo grub2-set-default <span style="color:#ae81ff">0</span>
 </span></span></code></pre></div></li>
 <li>
 <p>Reboot and Check</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo reboot
-</span></span><span style="display:flex;"><span>$sudo uname -r
-</span></span><span style="display:flex;"><span>4.16.3-1.el7.elrepo.x86_64
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo reboot
+</span></span><span style="display:flex"><span>$sudo uname -r
+</span></span><span style="display:flex"><span>4.16.3-1.el7.elrepo.x86_64
 </span></span></code></pre></div></li>
 <li>
 <p>Enable BBR</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$echo <span style="color:#e6db74">&#39;net.core.default_qdisc=fq&#39;</span> | sudo tee -a /etc/sysctl.conf
-</span></span><span style="display:flex;"><span>$echo <span style="color:#e6db74">&#39;net.ipv4.tcp_congestion_control=bbr&#39;</span> | sudo tee -a /etc/sysctl.conf
-</span></span><span style="display:flex;"><span>sudo sysctl -p
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$echo <span style="color:#e6db74">&#39;net.core.default_qdisc=fq&#39;</span> | sudo tee -a /etc/sysctl.conf
+</span></span><span style="display:flex"><span>$echo <span style="color:#e6db74">&#39;net.ipv4.tcp_congestion_control=bbr&#39;</span> | sudo tee -a /etc/sysctl.conf
+</span></span><span style="display:flex"><span>sudo sysctl -p
 </span></span></code></pre></div></li>
 <li>
 <p>Confirm that BBR is enabled</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo sysctl net.ipv4.tcp_available_congestion_control
-</span></span><span style="display:flex;"><span>net.ipv4.tcp_available_congestion_control <span style="color:#f92672">=</span> bbr cubic reno
-</span></span><span style="display:flex;"><span>$sudo sysctl -n net.ipv4.tcp_congestion_control
-</span></span><span style="display:flex;"><span>bbr
-</span></span><span style="display:flex;"><span>$lsmod | grep bbr
-</span></span><span style="display:flex;"><span>tcp_bbr
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo sysctl net.ipv4.tcp_available_congestion_control
+</span></span><span style="display:flex"><span>net.ipv4.tcp_available_congestion_control <span style="color:#f92672">=</span> bbr cubic reno
+</span></span><span style="display:flex"><span>$sudo sysctl -n net.ipv4.tcp_congestion_control
+</span></span><span style="display:flex"><span>bbr
+</span></span><span style="display:flex"><span>$lsmod | grep bbr
+</span></span><span style="display:flex"><span>tcp_bbr
 </span></span></code></pre></div></li>
 <li>
 <p>Test the network performance enhancement (optional)</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo yum install httpd -y
-</span></span><span style="display:flex;"><span>$sudo systemctl start httpd.service
-</span></span><span style="display:flex;"><span>$sudo firewall-cmd --zone<span style="color:#f92672">=</span>public --permanent --add-service<span style="color:#f92672">=</span>http
-</span></span><span style="display:flex;"><span>$sudo firewall-cmd --reload
-</span></span><span style="display:flex;"><span>$cd /var/www/html
-</span></span><span style="display:flex;"><span>$sudo dd <span style="color:#66d9ef">if</span><span style="color:#f92672">=</span>/dev/zero of<span style="color:#f92672">=</span>500mb.zip bs<span style="color:#f92672">=</span>1024k count<span style="color:#f92672">=</span><span style="color:#ae81ff">500</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo yum install httpd -y
+</span></span><span style="display:flex"><span>$sudo systemctl start httpd.service
+</span></span><span style="display:flex"><span>$sudo firewall-cmd --zone<span style="color:#f92672">=</span>public --permanent --add-service<span style="color:#f92672">=</span>http
+</span></span><span style="display:flex"><span>$sudo firewall-cmd --reload
+</span></span><span style="display:flex"><span>$cd /var/www/html
+</span></span><span style="display:flex"><span>$sudo dd <span style="color:#66d9ef">if</span><span style="color:#f92672">=</span>/dev/zero of<span style="color:#f92672">=</span>500mb.zip bs<span style="color:#f92672">=</span>1024k count<span style="color:#f92672">=</span><span style="color:#ae81ff">500</span>
 </span></span></code></pre></div><p>Finally, visit the URL <code>http://[your-server-IP]/500mb.zip</code> from a web browser on desktop computer.</p>
 </li>
 </ul>
@@ -416,19 +416,19 @@
 <li>
 <p>Install Docker &amp; Docker-Compose</p>
 <p><a href="https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-centos-7">Refer to this tutorial from the DO Community</a></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$sudo curl -fsSL https://get.docker.com/ | sh
-</span></span><span style="display:flex;"><span>$sudo systemctl start docker
-</span></span><span style="display:flex;"><span>$sudo systemctl status docker
-</span></span><span style="display:flex;"><span>$sudo systemctl enable docker
-</span></span><span style="display:flex;"><span>$sudo usermod -aG docker <span style="color:#66d9ef">$(</span>whoami<span style="color:#66d9ef">)</span>
-</span></span><span style="display:flex;"><span>$docker
-</span></span><span style="display:flex;"><span>$sudo -i
-</span></span><span style="display:flex;"><span>$curl -L https://github.com/docker/compose/releases/download/1.23.2/docker-compose-<span style="color:#e6db74">`</span>uname -s<span style="color:#e6db74">`</span>-<span style="color:#e6db74">`</span>uname -m<span style="color:#e6db74">`</span> -o /usr/local/bin/docker-compose
-</span></span><span style="display:flex;"><span>$chmod +x /usr/local/bin/docker-compose
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$sudo curl -fsSL https://get.docker.com/ | sh
+</span></span><span style="display:flex"><span>$sudo systemctl start docker
+</span></span><span style="display:flex"><span>$sudo systemctl status docker
+</span></span><span style="display:flex"><span>$sudo systemctl enable docker
+</span></span><span style="display:flex"><span>$sudo usermod -aG docker <span style="color:#66d9ef">$(</span>whoami<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex"><span>$docker
+</span></span><span style="display:flex"><span>$sudo -i
+</span></span><span style="display:flex"><span>$curl -L https://github.com/docker/compose/releases/download/1.23.2/docker-compose-<span style="color:#e6db74">`</span>uname -s<span style="color:#e6db74">`</span>-<span style="color:#e6db74">`</span>uname -m<span style="color:#e6db74">`</span> -o /usr/local/bin/docker-compose
+</span></span><span style="display:flex"><span>$chmod +x /usr/local/bin/docker-compose
 </span></span></code></pre></div></li>
 <li>
 <p>Create &amp; Deployment a Server with Docker Compose</p>
-<p>In this case, I built a Web Server with Django/PostgreSQL/Caddy with <a href="https://cookiecutter-django.readthedocs.io/en/latest/index.html">Cookiecutter Django</a> templates, following the chapters <a href="https://cookiecutter-django.readthedocs.io/en/latest/developing-locally-docker.html#">Getting Up and Running Locally With Docker</a> and <a href="https://cookiecutter-django.readthedocs.io/en/latest/deployment-with-docker.html#">
+<p>In this case, I built a Web Server with Django/PostgreSQL/Caddy with <a href="https://cookiecutter-django.readthedocs.io/en/latest/index.html">Cookiecutter Django</a> templates, following the chapters <a href="https://cookiecutter-django.readthedocs.io/en/latest/developing-locally-docker.html">Getting Up and Running Locally With Docker</a> and <a href="https://cookiecutter-django.readthedocs.io/en/latest/deployment-with-docker.html">
 Deployment with Docker</a> to made this small project easy to run . If necessary, I will collect and share more about how to use docker.</p>
 </li>
 </ol>

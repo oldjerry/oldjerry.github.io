@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Router on Cozy Cafe Corner</title>
+		<link>https://www.cozycafecorner.com/tags/router/</link>
+		<description>Recent content in Router on Cozy Cafe Corner</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://www.cozycafecorner.com/tags/router/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Upgrading OpenWrt with Attended Sysupgrade: Security, Packages, and Recovery</title>
+				<link>https://www.cozycafecorner.com/post/2026-12-23-upgrading-openwrt/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/post/2026-12-23-upgrading-openwrt/</guid>
+				<description>&lt;h2 id=&#34;a-security-update-worth-paying-attention-to&#34;&gt;A Security Update Worth Paying Attention To&lt;/h2&gt;&#xA;&lt;p&gt;OpenWrt 25.12.7 was released on December 20, 2026, as the seventh service release of the OpenWrt 25.12 stable series.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

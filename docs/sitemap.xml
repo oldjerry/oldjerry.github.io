@@ -2,37 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://www.cozycafecorner.com/tags/asu/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/attended-sysupgrade/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/post/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/firmware-upgrade/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/home-lab/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/index/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/linux/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/openwrt/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/router/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/security/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/tags/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.cozycafecorner.com/post/2026-12-23-upgrading-openwrt/</loc>
+    <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://www.cozycafecorner.com/tags/ansible/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.cozycafecorner.com/tags/automation/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://www.cozycafecorner.com/post/</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://www.cozycafecorner.com/post/2026-11-10-ansible-and-uptimekuma/</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.cozycafecorner.com/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.cozycafecorner.com/tags/debian/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.cozycafecorner.com/tags/docker/</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.cozycafecorner.com/tags/home-lab/</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.cozycafecorner.com/tags/index/</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.cozycafecorner.com/tags/linux/</loc>
-    <lastmod>2026-11-15T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.cozycafecorner.com/tags/</loc>
     <lastmod>2026-11-15T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.cozycafecorner.com/tags/uptime-kuma/</loc>

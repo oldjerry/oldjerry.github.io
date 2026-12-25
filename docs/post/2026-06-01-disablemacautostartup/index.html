@@ -23,7 +23,7 @@
 	<meta property="og:site_name" content="Cozy Cafe Corner">
 	<meta property="og:title" content="How to Disable Automatic Startup When Opening the Lid on Apple Silicon Macs">
 	<meta property="og:description" content="A practical guide for disabling automatic startup behavior on Apple Silicon Macs running macOS Sequoia.">
-	<meta property="og:locale" content="en_us">
+	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="post">
 		<meta property="article:published_time" content="2026-06-01T00:00:00+00:00">
@@ -348,7 +348,7 @@
 <p>You may also use any third-party terminal application.</p>
 <p>Depending on your preference, run one of the following commands.</p>
 <h2 id="disable-automatic-startup-for-both-lid-opening-and-power-connection">Disable Automatic Startup for Both Lid Opening and Power Connection</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nvram BootPreference<span style="color:#f92672">=</span>%00
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo nvram BootPreference<span style="color:#f92672">=</span>%00
 </span></span></code></pre></div><p>This prevents the Mac from automatically starting when:</p>
 <ul>
 <li>Opening the lid</li>
@@ -356,16 +356,16 @@
 </ul>
 <hr>
 <h2 id="disable-automatic-startup-only-when-opening-the-lid">Disable Automatic Startup Only When Opening the Lid</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nvram BootPreference<span style="color:#f92672">=</span>%01
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo nvram BootPreference<span style="color:#f92672">=</span>%01
 </span></span></code></pre></div><p>The Mac will still automatically start when connected to power.</p>
 <hr>
 <h2 id="disable-automatic-startup-only-when-connecting-power">Disable Automatic Startup Only When Connecting Power</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nvram BootPreference<span style="color:#f92672">=</span>%02
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo nvram BootPreference<span style="color:#f92672">=</span>%02
 </span></span></code></pre></div><p>The Mac will still automatically start when the lid is opened.</p>
 <hr>
 <h2 id="restore-default-behavior">Restore Default Behavior</h2>
 <p>To restore Apple&rsquo;s default startup behavior:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nvram -d BootPreference
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo nvram -d BootPreference
 </span></span></code></pre></div><p>After removing the setting, the Mac will once again automatically start when:</p>
 <ul>
 <li>Opening the lid</li>

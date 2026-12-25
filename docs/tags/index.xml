@@ -5,14 +5,77 @@
 		<link>https://www.cozycafecorner.com/tags/</link>
 		<description>Recent content in Tags on Cozy Cafe Corner</description>
 		<generator>Hugo</generator>
-		<language>en-us</language>
+		<language>en-US</language>
 		
 		
 		
 		
-			<lastBuildDate>Sun, 15 Nov 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://www.cozycafecorner.com/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ASU</title>
+				<link>https://www.cozycafecorner.com/tags/asu/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/asu/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Attended Sysupgrade</title>
+				<link>https://www.cozycafecorner.com/tags/attended-sysupgrade/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/attended-sysupgrade/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Firmware Upgrade</title>
+				<link>https://www.cozycafecorner.com/tags/firmware-upgrade/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/firmware-upgrade/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Home Lab</title>
+				<link>https://www.cozycafecorner.com/tags/home-lab/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/home-lab/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Index</title>
+				<link>https://www.cozycafecorner.com/tags/index/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/index/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Linux</title>
+				<link>https://www.cozycafecorner.com/tags/linux/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/linux/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>OpenWrt</title>
+				<link>https://www.cozycafecorner.com/tags/openwrt/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/openwrt/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Router</title>
+				<link>https://www.cozycafecorner.com/tags/router/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/router/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Security</title>
+				<link>https://www.cozycafecorner.com/tags/security/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://www.cozycafecorner.com/tags/security/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Ansible</title>
 				<link>https://www.cozycafecorner.com/tags/ansible/</link>
@@ -39,27 +102,6 @@
 				<link>https://www.cozycafecorner.com/tags/docker/</link>
 				<pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
 				<guid>https://www.cozycafecorner.com/tags/docker/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Home Lab</title>
-				<link>https://www.cozycafecorner.com/tags/home-lab/</link>
-				<pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-				<guid>https://www.cozycafecorner.com/tags/home-lab/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Index</title>
-				<link>https://www.cozycafecorner.com/tags/index/</link>
-				<pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-				<guid>https://www.cozycafecorner.com/tags/index/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Linux</title>
-				<link>https://www.cozycafecorner.com/tags/linux/</link>
-				<pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-				<guid>https://www.cozycafecorner.com/tags/linux/</guid>
 				<description></description>
 			</item>
 			<item>
